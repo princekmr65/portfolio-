@@ -1,289 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Portfolio</title>
-  <!-- Import Roboto font from Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" />
-  <!-- Link to external CSS file -->
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Kumar | MIS &amp; Automation Analyst</title>
+<meta name="description" content="Prince Kumar builds business management systems, workflow automations and dashboards.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14233b;--muted:#53627a;--line:#d5dce7;--blue:#1f4fd8;--on:#fff;--amber:#f2a900;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a2c;--card:#172540;--ink:#eaf0fa;--muted:#a9b7cf;--line:#2c3d5e;--blue:#8fb0ff;--on:#0f1a2c;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+.w{max-width:860px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.2rem,8vw,4rem);margin:12px 0}
+h2{font-size:1.8rem;margin-bottom:20px}
+a{color:var(--blue)}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding-top:16px;padding-bottom:16px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav b{margin-right:auto}
+header{padding:32px 0}
+header img{width:104px;height:104px;border-radius:50%;object-fit:cover}
+.sub{color:var(--muted);max-width:60ch;font-size:1.15rem}
+.btn{display:inline-block;margin:20px 8px 0 0;padding:11px 20px;border:2px solid var(--blue);border-radius:6px;font-weight:600;text-decoration:none}
+.btn.main{background:var(--blue);color:var(--on)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:32px 0 12px;border-bottom:4px solid var(--line)}
+.flow button{flex:1;font:600 1rem "Source Sans 3",sans-serif;color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-4px;padding:10px 6px;cursor:pointer}
+.flow button[aria-pressed=true]{border-color:var(--amber)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.job{margin-bottom:28px}
+.when{color:var(--muted)}
+ul{padding-left:20px;margin-top:8px}
+.proj{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.proj article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.proj article:first-child{grid-column:1/-1;border-left:6px solid var(--amber)}
+.tools{color:var(--muted);font-size:.95rem;margin-top:8px}
+dt{font-weight:600}dd{margin-bottom:12px;color:var(--muted)}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
-  <!-- Desktop Navigation with Mode Toggle Switch -->
-  <nav id="desktop-nav">
-    <div class="nav-left">
-      <label class="switch" id="mode-toggle">
-        <input type="checkbox" style="display:none" />
-        <span class="slider round"></span>
-      </label>
-      <div class="logo">Prince Kumar</div>
-    </div>
-    <div>
-      <ul class="nav-links">
-        <li><a href="#about">About me</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-  <!-- Mobile Navigation: Only Dark Mode Toggle Button is visible on small screens -->
-  <nav id="mobile-nav">
-    <div class="logo">Prince Kumar</div>
-    <button id="mobile-dark-mode">🌙</button>
-  </nav>
-  <!-- Profile Section -->
-  <section id="profile" class="reveal">
-    <div class="section__pic-container">
-      <img src="./assets/1697004420411.jpeg" alt="Prince profile picture" />
-    </div>
-    <div class="section__text">
-      <p class="section__text__p1">Hello, I'm</p>
-      <h1 class="title">Prince Kumar</h1>
-      <p class="section__text__p2" id="dynamic-text">Recent CSE graduate from</p>
-      <div class="btn-container">
-        <button class="btn btn-color-2 blink" onclick="window.open('./assets/princeresume.pdf')">
-          Download CV
-        </button>
-      </div>
-      <div id="socials-container">
-        <img src="./assets/linkedin.png" alt="My LinkedIn profile" class="icon"
-          onclick="location.href='https://www.linkedin.com/in/prince-kumar-214478252'" />
-        <img src="./assets/github.png" alt="My Github profile" class="icon"
-          onclick="location.href='https://github.com/princekmr65'" />
-      </div>
-    </div>
-  </section>
-  <!-- About Section -->
-  <section id="about" class="reveal">
-    <p class="section__text__p1">Get To Know More</p>
-    <h1 class="title">About Me</h1>
-    <div class="section-container">
-      <div class="about-details-container">
-        <div class="about-containers">
-          <div class="text-container">
-            <p>
-              A recent Computer Science and Engineering graduate passionate about extracting actionable insights through
-              data analysis. With a strong command of C++, Python, SQL, and Excel, I've developed interactive dashboards
-              and managed diverse datasets. Eager to leverage my technical expertise to transform raw data into
-              strategic intelligence and support data-driven decision-making in a forward-thinking organization.
-            </p>
-          </div>
-          <h1 class="title">Education</h1>
-          <div class="education-cards">
-            <div class="education-card">
-              <h3>Bachelor of Technology</h3>
-              <p>CMR University, Bengaluru, Karnataka</p>
-              <p>2020-2024</p>
-            </div>
-            <div class="education-card">
-              <h3>Senior Secondary School</h3>
-              <p>Plus Two High School, Madhubani, Bihar</p>
-              <p>2017-2019</p>
-            </div>
-            <div class="education-card">
-              <h3>Secondary School</h3>
-              <p>Plus Two High School, Madhubani, Bihar</p>
-              <p>2016-2017</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Skills Section -->
-  <section id="skills" class="reveal">
-    <p class="section__text__p1">My Expertise</p>
-    <h1 class="title">Skills</h1>
-    <div class="skills-carousel">
-      <div class="skills-grid" id="skillsGrid">
-        <div class="skill-card active">
-          <img src="./assets/c.png" alt="C Icon" class="skill-icon">
-          <h3>C</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:80%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/c++.png" alt="C/C++ Icon" class="skill-icon">
-          <h3>C++</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:80%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/python.png" alt="Python Icon" class="skill-icon">
-          <h3>Python</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:77%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/excel.png" alt="Excel Icon" class="skill-icon">
-          <h3>Excel</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:79%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/sql.png" alt="SQL Icon" class="skill-icon">
-          <h3>SQL</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:90%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/powerbi.png" alt="Power Bi Icon" class="skill-icon">
-          <h3>Power Bi</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:80%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/Tableau.png" alt="Tableau Icon" class="skill-icon">
-          <h3>Tableau</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:75%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/html.png" alt="HTML Icon" class="skill-icon">
-          <h3>HTML</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:75%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/css-3.png" alt="CSS Icon" class="skill-icon">
-          <h3>CSS</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:75%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/js.png" alt="JavaScript Icon" class="skill-icon">
-          <h3>JavaScript</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:68%;"></div>
-          </div>
-        </div>
-        <div class="skill-card">
-          <img src="./assets/algorithm.png" alt="Data Structures & Algorithms Icon" class="skill-icon">
-          <h3>Data Structures & Algorithms</h3>
-          <div class="progress-bar">
-            <div class="progress" style="width:76%;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="arrow-buttons">
-      <button class="slider-arrow left" id="prevBtn">&#10094;</button>
-      <button class="slider-arrow right" id="nextBtn">&#10095;</button>
-    </div>
-  </section>
-  <!-- Projects Section -->
-  <section id="projects" class="reveal">
-    <p class="section__text__p1">Browse My Recent</p>
-    <h1 class="title">Projects</h1>
-    <div class="experience-details-container">
-      <div class="project-container color-container">
-        <h2 class="project-title">Road Accident Dashboard</h2>
-        <div class="project-row">
-          <img src="./assets/project-1.png" alt="Project 1" class="project-img" />
-          <div class="project-description">
-            <ul>
-              <li>Utilized Excel to build an interactive Road Accident Dashboard displaying key metrics like total, fatal, serious, and slight casualties.</li>
-              <li>Performed data cleaning and formatting to ensure accurate and reliable results.</li>
-              <li>Employed pivot charts and slicers to visualize current vs. previous year casualty trends for quick comparisons.</li>
-              <li>Highlighted casualties by vehicle type, road type, and area to pinpoint critical focus zones.</li>
-              <li>Provided a user-friendly layout and intuitive design for clear, actionable insights.</li>
-            </ul>
-            <div class="btn-container">
-              <button class="btn btn-color-2 blink project-btn" onclick="location.href='https://github.com/princekmr65/Road-Accident-Dashboard.git'">Live</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="project-container color-container">
-        <h2 class="project-title">Walmart Sales Analysis</h2>
-        <div class="project-row">
-          <img src="./assets/walmart" alt="Project 2" class="project-img" />
-          <div class="project-description">
-            <ul>
-              <li>Utilize SQL to analyze Walmart's sales data from branches in Mandalay, Yangon, and Naypyitaw.</li>
-              <li>Examine product lines to identify top performers and areas needing improvement.</li>
-              <li>Analyze sales trends to evaluate marketing strategies and drive revenue growth.</li>
-              <li>Segment customers to uncover purchase behaviors and profitability insights.</li>
-              <li>Generate actionable insights that inform strategic adjustments and boost sales performance.</li>
-              <li>This SQL project offers a clear foundation for informed decisions and sustainable growth.</li>
-            </ul>
-            <div class="btn-container">
-              <button class="btn btn-color-2 blink project-btn" onclick="location.href='https://github.com/princekmr65/Walmart-Sales-Data-Analysis-.git'">Live</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="project-container color-container">
-        <h2 class="project-title">HR Analytics Dashboard</h2>
-        <div class="project-row">
-          <img src="./assets/HR ANALYTICS DASHBOARD.png" alt="Project 3" class="project-img" />
-          <div class="project-description">
-            <ul>
-              <li>Developed an HR analytics dashboard in Power BI focusing on employee attrition and key workforce metrics.</li>
-              <li>Displays total employees, average tenure, average income, overall attrition count, and average employee age.</li>
-              <li>Breaks down attrition by education level, age range, salary, job role, and gender for detailed insights.</li>
-              <li>Incorporates job satisfaction data to identify trends affecting engagement and retention.</li>
-              <li>Enables HR teams to pinpoint high-risk groups, refine strategies, and improve employee retention.</li>
-            </ul>
-            <div class="btn-container">
-              <button class="btn btn-color-2 blink project-btn" onclick="location.href='https://github.com/princekmr65/HR-ANALYTICS-DASHBOARD.git'">Live</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="project-container color-container">
-        <h2 class="project-title">Coca-Cola vs Campa Cola: Competitive Market Analysis in India</h2>
-        <div class="project-row">
-          <img src="./assets/camapa vs coal.png" alt="Project 3" class="project-img" />
-          <div class="project-description">
-            <ul>
-              <li>Conducted comparative analysis of Coca-Cola and Campa Cola strategies post-economic liberalization in 1991.</li>
-              <li>Examined pricing models and promotional campaigns to identify market differentiation tactics.</li>
-              <li>Mapped distribution channels expansion across urban and rural regions to assess penetration success.</li>
-              <li>Evaluated advertising effectiveness through consumer surveys and media reach over key demographics.</li>
-              <li>Formulated data-driven recommendations to optimize product placement and marketing spend.</li>
-            </ul>
-            <div class="btn-container">
-              <button class="btn btn-color-2 blink project-btn" onclick="location.href='https://coco-vs-campa-cola.my.canva.site/coco-cola-vs-campa-cola'">Live</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Contact Section -->
-  <section id="contact" class="reveal">
-    <p class="section__text__p1">Get In Touch</p>
-    <h1 class="title">Contact Me</h1>
-    <div class="contact-info-upper-container">
-      <div class="contact-info-container">
-        <img src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
-        <p><a href="mailto:princekr643@gmail.com">princekr643@gmail.com</a></p>
-      </div>
-      <div class="contact-info-container">
-        <img src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
-        <p><a href="https://www.linkedin.com/in/prince-kumar-214478252">LinkedIn</a></p>
-      </div>
-    </div>
-  </section>
-  <!-- Footer -->
-  <footer>
-    <p>Copyright © 2024 Prince Kumar. All Rights Reserved.</p>
-  </footer>
-  
-  <!-- Link to external JavaScript file -->
-  <script src="script.js"></script>
+<nav class="w"><b>Prince Kumar</b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<header class="w">
+  <img src="assets/1697004420411.jpeg" alt="Prince Kumar" onerror="this.remove()">
+  <h1>I turn manual processes into working business systems.</h1>
+  <p class="sub">MIS &amp; Automation Analyst in New Delhi with around 2 years of experience, including a data analyst internship. I build management systems, automations and dashboards.</p>
+  <a class="btn main" href="assets/Prince_Kumar_Resume.pdf" download>Download resume</a>
+  <a class="btn" href="#projects">See projects</a>
+  <div class="flow" role="group" aria-label="Business areas">
+    <button aria-pressed="true" data-t="Sales: management systems and salesperson-wise live dashboards.">Sales</button>
+    <button aria-pressed="false" data-t="Purchase: structured purchase management workflows.">Purchase</button>
+    <button aria-pressed="false" data-t="Inventory: stock monitoring and reorder alerts.">Inventory</button>
+    <button aria-pressed="false" data-t="Production: BOM-based material and consumption tracking.">Production</button>
+    <button aria-pressed="false" data-t="Dispatch: order-to-dispatch tracking and team hand-offs.">Dispatch</button>
+  </div>
+  <p id="out" aria-live="polite">Sales: management systems and salesperson-wise live dashboards.</p>
+</header>
+
+<main class="w">
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job"><h3>MIS &amp; Automation Analyst, PROWELD</h3><p class="when">October 2026 to present, Delhi</p>
+  <ul><li>Developing sales, purchase and inventory management systems.</li><li>Building branch-wise data management and live dashboards across two branches.</li><li>Improving order-to-dispatch tracking and automating attendance management.</li></ul></div>
+  <div class="job"><h3>MIS Executive, ADS Cosmetics</h3><p class="when">June 2025 to September 2026, Delhi</p>
+  <ul><li>Built Apps Script automations that reduced manual data-entry time by 60%.</li><li>Developed an Order Management System that improved accuracy by 35% and cut turnaround time by 50%.</li><li>Created inventory and production systems that improved planning efficiency by 40%.</li><li>Built web apps and dashboards that reduced report-preparation time by 45%.</li></ul></div>
+  <div class="job"><h3>Data Analyst Intern, Snitch</h3><p class="when">December 2024 to May 2025, Bengaluru</p>
+  <ul><li>Analyzed product-return data with SQL and built Power BI dashboards on return trends.</li></ul></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="proj">
+    <article><h3>Sales &amp; Dispatch Dashboard</h3><p>A live web dashboard with filters, an action centre and print or PDF output.</p><p class="tools">Apps Script, Google Sheets, Chart.js</p></article>
+    <article><h3>Order-to-Dispatch Tracker</h3><p>Follows each order through its stages, comparing planned and actual times.</p><p class="tools">Google Sheets</p></article>
+    <article><h3>Inventory In/Out App</h3><p>Records stock movement through a cart-style form with stock display.</p><p class="tools">Apps Script, HTML, Sheets</p></article>
+    <article><h3>Attendance &amp; Overtime Calculator</h3><p>Applies salary and overtime rules to biometric attendance data.</p><p class="tools">Apps Script, HTML</p></article>
+    <article><h3>HR Analytics Dashboard</h3><p>Shows employee attrition by role, age, salary and education.</p><p class="tools">Power BI</p></article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Spreadsheets and automation</dt><dd>Advanced Excel, Google Sheets, Google Apps Script, API integration</dd>
+    <dt>Data and BI</dt><dd>SQL, MySQL, PostgreSQL, Power BI, Looker Studio, Tableau, Python</dd>
+    <dt>Business systems</dt><dd>Sales, purchase, inventory, production and order management</dd>
+    <dt>Web</dt><dd>HTML, CSS, JavaScript</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <p><b>B.Tech, Computer Science and Engineering</b><br>CMR University, Bengaluru, 2020 to 2024, CGPA 8.2</p>
+</section>
+</main>
+
+<footer class="w" id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:princekr643@gmail.com">princekr643@gmail.com</a><br>
+  <a href="https://www.linkedin.com/in/prince-kumar-214478252">LinkedIn</a><br>
+  <a href="https://github.com/princekmr65">GitHub</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.flow button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.flow button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('out').textContent=b.dataset.t;
+});
+</script>
 </body>
 </html>
